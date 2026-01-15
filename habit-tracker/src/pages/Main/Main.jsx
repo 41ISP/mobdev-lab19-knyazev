@@ -26,10 +26,22 @@ const Main = () => {
     const [form, setForm] = useState({
         habitName: "",
         frequency: "daily",
-        notificationTime: "07:00"
+        notificationTime: "08:00"
     })
     const handleFormChange = (e) => {
-
+        const {name, value} = e.target
+        setForm((prev) => ({...prev, [name]: value}))
+    }
+    const handleFormSubmit = () => {
+        const newHabbit = {
+        name: form.habitName,
+        notificationTime: form.habitNotificationTime,
+        frequency: form.freaquency,
+        streak: 0,
+        isToday: false,
+        color: "red"
+        }
+        setHabits((val) => [...val, ])
     }
     return (
         <div className="container">
